@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PfMP Exam Prep — Portfolio Management Professional Practice</title>
+<style>
+  :root{
+    --pmi-blue:#0067b1;
+    --pmi-blue-dark:#004d87;
+    --pmi-navy:#11243e;
+    --pmi-aqua:#00b5c4;
+    --pmi-tangerine:#ff6b35;
+    --ink:#1c2733;
+    --ink-soft:#5a6b7b;
+    --line:#dde3ea;
+    --bg:#eef2f6;
+    --surface:#ffffff;
+    --ok:#1d8a4c;--ok-bg:#e7f4ec;
+    --bad:#c0392b;--bad-bg:#fbeae8;
+    --warn:#b9770a;--warn-bg:#fdf3e2;
+    --shadow:0 1px 2px rgba(17,36,62,.06),0 6px 18px rgba(17,36,62,.07);
+    --radius:6px;
+    --sans:"Inter","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    --mono:"SF Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  .app{min-height:100vh;display:flex;flex-direction:column}
+  .topbar{background:var(--surface);border-bottom:1px solid var(--line);padding:0 24px;height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 1px 0 rgba(17,36,62,.04);position:sticky;top:0;z-index:50}
+  .brand{display:flex;align-items:center;gap:13px}
+  .brand .mark{width:40px;height:40px;background:var(--pmi-blue);border-radius:5px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;letter-spacing:-.5px;position:relative;overflow:hidden}
+  .brand .mark::after{content:"";position:absolute;right:-6px;bottom:-6px;width:20px;height:20px;background:var(--pmi-aqua);transform:rotate(45deg)}
+  .brand h1{font-size:17px;font-weight:700;letter-spacing:-.2px;line-height:1.1}
+  .brand small{display:block;font-size:10.5px;color:var(--ink-soft);letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+  .topbar .meta{font-size:13px;color:var(--ink-soft);font-weight:500}
+
+  .main{flex:1;width:100%;max-width:1140px;margin:0 auto;padding:30px 24px 60px}
+  .screen{display:none;animation:fade .35s ease}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .hero{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .hero-head{padding:38px 42px 30px;background:linear-gradient(110deg,var(--pmi-navy),var(--pmi-blue-dark));color:#fff;position:relative;overflow:hidden}
+  .hero-head::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border:30px solid rgba(255,255,255,.05);border-radius:50%}
+  .eyebrow{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--pmi-aqua);font-weight:700;margin-bottom:14px}
+  .hero-head h2{font-size:30px;line-height:1.18;font-weight:700;max-width:20ch;letter-spacing:-.4px}
+  .hero-head p{margin-top:12px;color:#c5d4e3;max-width:56ch;font-size:14.5px}
+  .stats{display:flex;gap:30px;margin-top:24px;flex-wrap:wrap}
+  .stat .n{font-size:24px;font-weight:700}
+  .stat .l{font-size:11px;color:#9fb4c9;text-transform:uppercase;letter-spacing:1px;font-weight:600}
+
+  .form{padding:34px 42px 42px}
+  .field{margin-bottom:24px}
+  .field>label{display:block;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+  .field input[type=text]{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:5px;font-size:16px;font-family:var(--sans);background:#fbfcfd;color:var(--ink)}
+  .field input[type=text]:focus{outline:none;border-color:var(--pmi-blue);box-shadow:0 0 0 3px rgba(0,103,177,.13)}
+
+  .grid{display:grid;gap:24px;grid-template-columns:1fr 1fr}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}.form,.hero-head{padding:26px 22px}}
+
+  .pill-group{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{padding:9px 15px;border:1px solid var(--line);border-radius:4px;background:#fbfcfd;cursor:pointer;font-size:13.5px;color:var(--ink-soft);transition:.13s;user-select:none;font-weight:500}
+  .pill:hover{border-color:var(--pmi-blue);color:var(--pmi-blue)}
+  .pill.sel{background:var(--pmi-blue);color:#fff;border-color:var(--pmi-blue)}
+
+  .mode-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .mode-card{border:1px solid var(--line);border-radius:5px;padding:18px;cursor:pointer;background:#fbfcfd;transition:.13s}
+  .mode-card:hover{border-color:var(--pmi-blue)}
+  .mode-card.sel{border-color:var(--pmi-blue);background:#fff;box-shadow:0 0 0 2px var(--pmi-blue) inset}
+  .mode-card h4{font-size:15.5px;margin-bottom:4px}
+  .mode-card p{font-size:13px;color:var(--ink-soft)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border:none;border-radius:5px;font-size:14.5px;font-weight:600;cursor:pointer;font-family:var(--sans);transition:.13s}
+  .btn-primary{background:var(--pmi-blue);color:#fff}
+  .btn-primary:hover{background:var(--pmi-blue-dark)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--pmi-blue);color:var(--pmi-blue)}
+  .btn-dark{background:var(--pmi-navy);color:#fff}
+  .btn-dark:hover{background:#1d3a5f}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn-lg{padding:14px 32px;font-size:15.5px}
+
+  .warn-banner{background:var(--warn-bg);border:1px solid #f0d9a8;border-radius:5px;padding:13px 16px;font-size:13px;color:var(--warn);margin-bottom:24px;display:flex;gap:10px;align-items:flex-start}
+  .warn-banner code{background:rgba(0,0,0,.05);padding:1px 5px;border-radius:3px;font-family:var(--mono);font-size:12px}
+
+  .quiz-wrap{display:grid;grid-template-columns:248px 1fr;gap:22px;align-items:start}
+  @media(max-width:880px){.quiz-wrap{grid-template-columns:1fr}.sidebar{order:2}}
+  .sidebar{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:sticky;top:78px;box-shadow:var(--shadow)}
+  .sidebar h3{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--ink-soft);margin-bottom:14px;font-weight:700}
+  .qnav{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+  @media(max-width:880px){.qnav{grid-template-columns:repeat(10,1fr)}}
+  .qbtn{aspect-ratio:1;border:1px solid var(--line);border-radius:4px;background:#fbfcfd;font-size:13px;cursor:pointer;color:var(--ink-soft);font-weight:600;transition:.1s}
+  .qbtn:hover{border-color:var(--pmi-blue)}
+  .qbtn.answered{background:var(--pmi-blue);color:#fff;border-color:var(--pmi-blue)}
+  .qbtn.current{box-shadow:0 0 0 2px var(--pmi-tangerine);border-color:var(--pmi-tangerine)}
+  .qbtn.flagged{background:var(--pmi-tangerine);color:#fff;border-color:var(--pmi-tangerine)}
+  .qbtn.correct{background:var(--ok);color:#fff;border-color:var(--ok)}
+  .qbtn.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+  .legend{margin-top:16px;font-size:12px;color:var(--ink-soft);display:grid;gap:6px}
+  .legend span{display:flex;align-items:center;gap:8px}
+  .swatch{width:13px;height:13px;border-radius:3px;border:1px solid var(--line);display:inline-block}
+
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .quiz-head{padding:16px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .quiz-head .who{font-size:13px;color:var(--ink-soft)}
+  .quiz-head .who b{color:var(--ink)}
+  .timer{font-family:var(--mono);font-size:18px;font-weight:600;color:var(--pmi-blue);background:#f3f7fb;border:1px solid var(--line);padding:6px 14px;border-radius:5px}
+  .timer.low{color:var(--bad);border-color:var(--bad)}
+  .progress{height:5px;background:#e4eaf0}
+  .progress .bar{height:100%;background:var(--pmi-blue);width:0;transition:width .3s}
+
+  .qbody{padding:30px 34px}
+  .qtag{display:inline-block;font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:#fff;background:var(--pmi-blue);padding:4px 10px;border-radius:3px;font-weight:700;margin-bottom:12px}
+  .qnum{font-size:12.5px;color:var(--ink-soft);margin-bottom:8px;font-weight:600;letter-spacing:.3px}
+  .qtext{font-size:19px;line-height:1.45;margin-bottom:24px;font-weight:500;color:var(--ink)}
+  .options{display:grid;gap:11px}
+  .opt{display:flex;gap:13px;align-items:flex-start;padding:14px 17px;border:1px solid var(--line);border-radius:5px;cursor:pointer;background:#fbfcfd;transition:.1s}
+  .opt:hover{border-color:var(--pmi-blue);background:#fff}
+  .opt.sel{border-color:var(--pmi-blue);background:#fff;box-shadow:0 0 0 2px var(--pmi-blue) inset}
+  .opt .key{flex:0 0 27px;height:27px;border:1px solid var(--line);border-radius:5px;display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--ink-soft)}
+  .opt.sel .key{background:var(--pmi-blue);color:#fff;border-color:var(--pmi-blue)}
+  .opt .txt{flex:1;font-size:14.5px;padding-top:3px}
+  .opt.correct{border-color:var(--ok);background:var(--ok-bg)}
+  .opt.correct .key{background:var(--ok);color:#fff;border-color:var(--ok)}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+  .opt.wrong .key{background:var(--bad);color:#fff;border-color:var(--bad)}
+
+  .explain{margin-top:20px;padding:16px 18px;border-left:4px solid var(--pmi-blue);background:#f3f7fb;border-radius:0 5px 5px 0;font-size:14px;color:var(--ink-soft);display:none}
+  .explain.show{display:block}
+  .explain b{color:var(--ink)}
+  .explain.missing{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+
+  .qfoot{padding:17px 34px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .qfoot .right{display:flex;gap:10px}
+  .flag-link{font-size:13px;color:var(--ink-soft);background:none;border:none;cursor:pointer;font-weight:600}
+  .flag-link:hover{color:var(--pmi-tangerine)}
+
+  .result-top{background:linear-gradient(110deg,var(--pmi-navy),var(--pmi-blue-dark));color:#fff;border-radius:var(--radius);padding:38px 42px;position:relative;overflow:hidden}
+  .result-top::after{content:"";position:absolute;right:-50px;bottom:-70px;width:220px;height:220px;border:30px solid rgba(255,255,255,.05);border-radius:50%}
+  .result-top .eyebrow{color:var(--pmi-aqua)}
+  .score-ring{display:flex;align-items:center;gap:34px;flex-wrap:wrap;margin-top:18px;position:relative}
+  .ring{position:relative;width:140px;height:140px;flex:0 0 auto}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .label{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+  .ring .pct{font-size:30px;font-weight:700}
+  .ring .small{font-size:10px;color:#9fb4c9;letter-spacing:1px;text-transform:uppercase;font-weight:600}
+  .verdict h3{font-size:24px;margin-bottom:6px;font-weight:700}
+  .verdict p{color:#c5d4e3;font-size:14px;max-width:46ch}
+  .pass{color:#6fe0a0}.fail{color:#ffb0a6}
+
+  .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+  @media(max-width:780px){.result-grid{grid-template-columns:1fr}.result-top{padding:28px 22px}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .card h4{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--ink-soft);margin-bottom:18px;font-weight:700}
+  .dom-row{margin-bottom:16px}
+  .dom-row .top{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px}
+  .dom-row .name{font-weight:600}
+  .dom-row .frac{color:var(--ink-soft)}
+  .dom-bar{height:8px;background:#e4eaf0;border-radius:99px;overflow:hidden}
+  .dom-bar i{display:block;height:100%;border-radius:99px}
+  .weak-note{margin-top:14px;font-size:13px;padding:12px 14px;border-radius:5px;background:var(--bad-bg);color:var(--bad)}
+  .weak-note.good{background:var(--ok-bg);color:var(--ok)}
+  .summary-line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .summary-line:last-child{border:none}
+  .summary-line b{font-size:15px}
+  .result-actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+
+  .history{margin-top:22px}
+  .hist-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .hist-item:last-child{border:none}
+  .hist-item .meta{color:var(--ink-soft);font-size:12px}
+  .badge{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}
+  .badge.p{background:var(--ok-bg);color:var(--ok)}
+  .badge.f{background:var(--bad-bg);color:var(--bad)}
+
+  footer{text-align:center;padding:22px;color:var(--ink-soft);font-size:12px;border-top:1px solid var(--line);background:var(--surface)}
+  footer code{font-family:var(--mono);background:rgba(0,0,0,.05);padding:1px 5px;border-radius:3px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <div class="mark">Pf</div>
+      <div>
+        <h1>PfMP&nbsp;Exam&nbsp;Prep</h1>
+        <small>Portfolio Management Professional</small>
+      </div>
+    </div>
+    <div class="meta" id="topMeta"></div>
+  </div>
+
+  <div class="main">
+
+    <section class="screen active" id="screen-start">
+      <div class="hero">
+        <div class="hero-head">
+          <div class="eyebrow">Practice Portal</div>
+          <h2>Prepare for the PfMP exam with structured practice.</h2>
+          <p>Drill by domain, simulate real exam timing, analyze weak areas, and track your progress across attempts.</p>
+          <div class="stats" id="startStats"></div>
+        </div>
+        <div class="form">
+          <div id="dataWarn"></div>
+          <div class="field">
+            <label for="studentName">Candidate name</label>
+            <input type="text" id="studentName" placeholder="Enter your full name" autocomplete="name">
+          </div>
+          <div class="grid">
+            <div class="field">
+              <label>Select domain</label>
+              <div class="pill-group" id="domainPills"></div>
+            </div>
+            <div class="field">
+              <label>Number of questions</label>
+              <div class="pill-group" id="countPills"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Mode</label>
+            <div class="mode-cards">
+              <div class="mode-card sel" data-mode="practice">
+                <h4>Practice</h4>
+                <p>See the correct answer and explanation right after each question. No time pressure.</p>
+              </div>
+              <div class="mode-card" data-mode="exam">
+                <h4>Mock Exam</h4>
+                <p>Timed run, scored at the end. Simulates real exam conditions.</p>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg" id="startBtn">Start session →</button>
+        </div>
+      </div>
+      <div class="card history" id="historyCard" style="display:none">
+        <h4>Attempt history</h4>
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-quiz">
+      <div class="quiz-wrap">
+        <aside class="sidebar">
+          <h3>Question navigator</h3>
+          <div class="qnav" id="qnav"></div>
+          <div class="legend" id="legend">
+            <span><i class="swatch" style="background:var(--pmi-blue)"></i> Answered</span>
+            <span><i class="swatch" style="background:var(--pmi-tangerine)"></i> Flagged</span>
+            <span><i class="swatch" style="background:#fbfcfd"></i> Not answered</span>
+          </div>
+        </aside>
+        <div class="panel">
+          <div class="quiz-head">
+            <div class="who">Candidate: <b id="quizWho"></b> · Mode: <b id="quizMode"></b></div>
+            <div class="timer" id="timer">00:00</div>
+          </div>
+          <div class="progress"><div class="bar" id="progressBar"></div></div>
+          <div class="qbody">
+            <div class="qtag" id="qDomain"></div>
+            <div class="qnum" id="qNum"></div>
+            <div class="qtext" id="qText"></div>
+            <div class="options" id="qOptions"></div>
+            <div class="explain" id="qExplain"></div>
+          </div>
+          <div class="qfoot">
+            <button class="flag-link" id="flagBtn">⚑ Flag this question</button>
+            <div class="right">
+              <button class="btn btn-ghost" id="prevBtn">← Previous</button>
+              <button class="btn btn-dark" id="nextBtn">Next →</button>
+              <button class="btn btn-primary" id="submitBtn">Submit</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-result">
+      <div class="result-top">
+        <div class="eyebrow">Exam results</div>
+        <div class="score-ring">
+          <div class="ring">
+            <svg width="140" height="140">
+              <circle cx="70" cy="70" r="60" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="12"/>
+              <circle id="ringFill" cx="70" cy="70" r="60" fill="none" stroke="var(--pmi-aqua)" stroke-width="12" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="377"/>
+            </svg>
+            <div class="label"><div class="pct" id="resPct">0%</div><div class="small">Score</div></div>
+          </div>
+          <div class="verdict">
+            <h3 id="resVerdict"></h3>
+            <p id="resSubtext"></p>
+          </div>
+        </div>
+      </div>
+      <div class="result-grid">
+        <div class="card">
+          <h4>Summary</h4>
+          <div class="summary-line"><span>Candidate</span><b id="sumName"></b></div>
+          <div class="summary-line"><span>Correct</span><b id="sumCorrect"></b></div>
+          <div class="summary-line"><span>Incorrect</span><b id="sumWrong"></b></div>
+          <div class="summary-line"><span>Unanswered</span><b id="sumBlank"></b></div>
+          <div class="summary-line"><span>Time spent</span><b id="sumTime"></b></div>
+        </div>
+        <div class="card">
+          <h4>Domain breakdown</h4>
+          <div id="domainAnalysis"></div>
+          <div id="weakNote"></div>
+        </div>
+      </div>
+      <div class="result-actions">
+        <button class="btn btn-dark" id="reviewBtn">Review answers</button>
+        <button class="btn btn-primary" id="retryBtn">Retake this set</button>
+        <button class="btn btn-ghost" id="homeBtn">Back to home</button>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    PfMP Exam Prep · Results are stored locally in your browser (localStorage) · Replace the sample data in the <code>QUESTIONS</code> array inside this file
+  </footer>
+</div>
+
+<script>
+/* ================================================================
+   1) QUESTION DATA  —  SAMPLE DATA (replace with your real bank)
+   Structure per question:
+     { id, domain, text, options:{A,B,C,D}, answer:"A|B|C|D", explanation }
+   Missing answer -> [MISSING ANSWER]; missing explanation -> [MISSING
+   EXPLANATION]; missing/invalid domain -> "Unclassified".
+   ================================================================ */
+const DOMAINS = [
+  "Strategic Alignment",
+  "Governance",
+  "Portfolio Performance",
+  "Portfolio Risk Management",
+  "Communication Management"
+];
+
+const QUESTIONS = [
+  { id:"sample-1", domain:"Strategic Alignment",
+    text:"What is the primary purpose of Strategic Alignment in portfolio management?",
+    options:{A:"To ensure every project finishes on schedule",B:"To ensure portfolio components support the organization's strategy and objectives",C:"To minimize the cost of each individual project",D:"To maximize the number of projects being executed"},
+    answer:"B",
+    explanation:"Strategic Alignment ensures that the selection and prioritization of portfolio components consistently support the organization's strategic objectives, rather than focusing on the performance of any single project." },
+  { id:"sample-2", domain:"Governance",
+    text:"Who is typically responsible for approving and prioritizing portfolio components?",
+    options:{A:"The project manager",B:"Individual project team members",C:"The portfolio governance board",D:"An external vendor"},
+    answer:"C",
+    explanation:"The portfolio governance board (or steering committee) holds the authority to approve, prioritize, and oversee portfolio components according to the governance framework." },
+  { id:"sample-3", domain:"Portfolio Performance",
+    text:"Which metric is most appropriate for measuring the value a portfolio delivers to the organization?",
+    options:{A:"The number of meetings held",B:"Return on investment (ROI) and benefits realization",C:"The number of pages of documentation produced",D:"The number of emails sent"},
+    answer:"B",
+    explanation:"Portfolio performance is assessed by the actual value delivered—typically ROI and benefits realization—linked to the organization's strategic goals." },
+  { id:"sample-4", domain:"Portfolio Risk Management",
+    text:"When a portfolio-level risk could affect multiple components, what should the first action be?",
+    options:{A:"Ignore it because risk belongs at the project level",B:"Assess the overall impact on the portfolio and plan a portfolio-level response",C:"Cancel the entire portfolio",D:"Delegate all responsibility to each project manager"},
+    answer:"B",
+    explanation:"A portfolio-level risk must be assessed for its overall impact and addressed at the portfolio level, because it exceeds the scope of any single project and can affect strategic objectives." },
+  { id:"sample-5", domain:"Communication Management",
+    text:"What is the most important factor when planning communications for portfolio stakeholders?",
+    options:{A:"Sending the same report to everyone",B:"Identifying each stakeholder group's information needs and tailoring content accordingly",C:"Communicating only when an incident occurs",D:"Limiting information sharing as much as possible"},
+    answer:"B",
+    explanation:"Effective communication relies on stakeholder analysis and tailoring content, frequency, and channels to the information needs of each group." },
+  { id:"sample-6", domain:"Strategic Alignment",
+    text:"When the organizational strategy changes, how should the portfolio respond?",
+    options:{A:"Keep all components exactly as they are",B:"Review and rebalance components to align with the new strategy",C:"Halt all activity indefinitely",D:"Notify only the finance team"},
+    answer:"B",
+    explanation:"When strategy shifts, the portfolio must be reviewed and rebalanced so that its components continue to support the organization's new strategic objectives." },
+  { id:"sample-7", domain:"Governance",
+    text:"Which document defines the rules, roles, and decision-making processes of a portfolio?",
+    options:{A:"The project schedule",B:"The portfolio governance framework / management plan",C:"The timesheet",D:"The vendor contract"},
+    answer:"B",
+    explanation:"The portfolio governance framework, together with the portfolio management plan, defines roles, authorities, processes, and decision criteria for the portfolio." },
+  { id:"sample-8", domain:"Portfolio Risk Management",
+    text:"Balancing risk and reward at the portfolio level is best described as managing the portfolio's...",
+    options:{A:"Risk appetite / risk-reward balance",B:"Critical path",C:"Work breakdown structure",D:"Daily stand-up"},
+    answer:"A",
+    explanation:"Portfolio risk management aims for a risk-reward balance consistent with the organization's risk appetite, to optimize overall portfolio value." }
+];
+
+/* ================================================================
+   2) NORMALIZE & VALIDATE
+   ================================================================ */
+const dataIssues = { missingAnswer:[], missingExplain:[], missingDomain:[], duplicates:[], badFormat:[] };
+function normalize(raw){
+  const seen=new Map(); const clean=[];
+  raw.forEach((q,i)=>{
+    const item={...q};
+    if(!item.id) item.id="q"+(i+1);
+    if(typeof item.text!=="string"||!item.text.trim()){ dataIssues.badFormat.push(item.id+" (missing question text)"); item.text="[MALFORMED QUESTION]"; }
+    item.text=item.text.replace(/\s+/g," ").trim();
+    if(!item.options||typeof item.options!=="object"){ dataIssues.badFormat.push(item.id+" (missing options)"); item.options={A:"—",B:"—",C:"—",D:"—"}; }
+    ["A","B","C","D"].forEach(k=>{ if(!item.options[k]) item.options[k]="—"; else item.options[k]=String(item.options[k]).replace(/\s+/g," ").trim(); });
+    item.answer=(item.answer||"").toString().trim().toUpperCase();
+    if(!["A","B","C","D"].includes(item.answer)){ item.answer=null; dataIssues.missingAnswer.push(item.id); }
+    if(!item.explanation||!item.explanation.toString().trim()){ item.explanation=null; dataIssues.missingExplain.push(item.id); }
+    else item.explanation=item.explanation.toString().trim();
+    if(!item.domain||!DOMAINS.includes(item.domain)){
+      if(item.domain&&!DOMAINS.includes(item.domain)) dataIssues.missingDomain.push(item.id+' (invalid domain: "'+item.domain+'")');
+      else dataIssues.missingDomain.push(item.id);
+      item.domain = item.domain&&DOMAINS.includes(item.domain) ? item.domain : "Unclassified";
+    }
+    const key=item.text.toLowerCase();
+    if(seen.has(key)) dataIssues.duplicates.push(item.id+" ↔ "+seen.get(key));
+    else seen.set(key,item.id);
+    clean.push(item);
+  });
+  return clean;
+}
+const BANK = normalize(QUESTIONS);
+
+/* ================================================================
+   3) STATE
+   ================================================================ */
+const state = { name:"",domain:"all",count:5,mode:"practice",questions:[],answers:{},flags:{},current:0,startTime:0,elapsed:0,timerId:null,limitSec:0,reviewing:false };
+const $ = s=>document.querySelector(s);
+const $$ = s=>document.querySelectorAll(s);
+function show(id){ $$(".screen").forEach(s=>s.classList.remove("active")); $(id).classList.add("active"); window.scrollTo(0,0); }
+
+/* ================================================================
+   4) START SCREEN
+   ================================================================ */
+function renderStart(){
+  $("#startStats").innerHTML = `
+    <div class="stat"><div class="n">${BANK.length}</div><div class="l">Questions</div></div>
+    <div class="stat"><div class="n">${DOMAINS.length}</div><div class="l">Domains</div></div>
+    <div class="stat"><div class="n">PfMP</div><div class="l">Credential</div></div>`;
+  const w=[];
+  if(dataIssues.missingAnswer.length) w.push(`${dataIssues.missingAnswer.length} question(s) <b>missing the correct answer</b>: ${dataIssues.missingAnswer.join(", ")}`);
+  if(dataIssues.missingExplain.length) w.push(`${dataIssues.missingExplain.length} question(s) <b>missing an explanation</b>: ${dataIssues.missingExplain.join(", ")}`);
+  if(dataIssues.missingDomain.length) w.push(`${dataIssues.missingDomain.length} question(s) <b>missing/invalid domain</b> (set to "Unclassified"): ${dataIssues.missingDomain.join(", ")}`);
+  if(dataIssues.duplicates.length) w.push(`<b>Duplicate questions</b> to review: ${dataIssues.duplicates.join("; ")}`);
+  if(dataIssues.badFormat.length) w.push(`<b>Format errors</b> cleaned: ${dataIssues.badFormat.join("; ")}`);
+  const usingSample=BANK.every(q=>q.id.startsWith("sample-"));
+  if(usingSample) w.unshift(`Currently using <b>sample data</b>. Replace the <code>QUESTIONS</code> array in this file with your real question bank.`);
+  $("#dataWarn").innerHTML = w.length ? `<div class="warn-banner"><span>⚠️</span><div>`+w.map(x=>"• "+x).join("<br>")+`</div></div>` : "";
+
+  const counts={}; BANK.forEach(q=>counts[q.domain]=(counts[q.domain]||0)+1);
+  let dp=`<div class="pill sel" data-domain="all">All (${BANK.length})</div>`;
+  DOMAINS.forEach(d=>{ if(counts[d]) dp+=`<div class="pill" data-domain="${d}">${d} (${counts[d]})</div>`; });
+  if(counts["Unclassified"]) dp+=`<div class="pill" data-domain="Unclassified">Unclassified (${counts["Unclassified"]})</div>`;
+  $("#domainPills").innerHTML=dp;
+  $$("#domainPills .pill").forEach(p=>p.onclick=()=>{ $$("#domainPills .pill").forEach(x=>x.classList.remove("sel")); p.classList.add("sel"); state.domain=p.dataset.domain; renderCountPills(); });
+  renderCountPills();
+  $$(".mode-card").forEach(c=>c.onclick=()=>{ $$(".mode-card").forEach(x=>x.classList.remove("sel")); c.classList.add("sel"); state.mode=c.dataset.mode; });
+  renderHistory();
+}
+function poolSize(){ return state.domain==="all"?BANK.length:BANK.filter(q=>q.domain===state.domain).length; }
+function renderCountPills(){
+  const max=poolSize();
+  const opts=[5,10,15,20,25].filter(n=>n<=max);
+  if(!opts.includes(max)) opts.push(max);
+  $("#countPills").innerHTML=opts.map((n,i)=>`<div class="pill ${i===0?'sel':''}" data-count="${n}">${n===max?'All ('+n+')':n}</div>`).join("");
+  state.count=opts[0]||1;
+  $$("#countPills .pill").forEach(p=>p.onclick=()=>{ $$("#countPills .pill").forEach(x=>x.classList.remove("sel")); p.classList.add("sel"); state.count=+p.dataset.count; });
+}
+$("#startBtn").onclick=()=>{
+  const name=$("#studentName").value.trim();
+  if(!name){ $("#studentName").focus(); $("#studentName").style.borderColor="var(--bad)"; return; }
+  state.name=name; startQuiz();
+};
+
+/* ================================================================
+   5) QUIZ
+   ================================================================ */
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; }
+function startQuiz(){
+  let pool=state.domain==="all"?BANK.slice():BANK.filter(q=>q.domain===state.domain);
+  pool=shuffle(pool).slice(0,state.count);
+  state.questions=pool; state.answers={}; state.flags={}; state.current=0;
+  state.startTime=Date.now(); state.elapsed=0; state.reviewing=false;
+  state.limitSec=state.mode==="exam"?state.questions.length*90:0;
+  $("#quizWho").textContent=state.name;
+  $("#quizMode").textContent=state.mode==="exam"?"Mock Exam":"Practice";
+  $("#topMeta").textContent=state.name+" · "+(state.mode==="exam"?"Mock Exam":"Practice");
+  $("#submitBtn").textContent="Submit";
+  $("#flagBtn").style.display="";
+  buildNav(); renderQuestion(); startTimer(); show("#screen-quiz");
+}
+function startTimer(){
+  clearInterval(state.timerId);
+  state.timerId=setInterval(()=>{
+    state.elapsed=Math.floor((Date.now()-state.startTime)/1000);
+    let display=state.elapsed,low=false;
+    if(state.limitSec){
+      const left=state.limitSec-state.elapsed; display=Math.max(0,left); low=left<=60;
+      if(left<=0){ clearInterval(state.timerId); finishQuiz(); return; }
+    }
+    $("#timer").textContent=String(Math.floor(display/60)).padStart(2,"0")+":"+String(display%60).padStart(2,"0");
+    $("#timer").classList.toggle("low",low);
+  },250);
+}
+function buildNav(){
+  $("#qnav").innerHTML=state.questions.map((q,i)=>`<button class="qbtn" data-i="${i}">${i+1}</button>`).join("");
+  $$("#qnav .qbtn").forEach(b=>b.onclick=()=>{ state.current=+b.dataset.i; renderQuestion(); });
+}
+function updateNav(){
+  $$("#qnav .qbtn").forEach((b,i)=>{
+    const q=state.questions[i]; const a=state.answers[q.id];
+    b.classList.remove("answered","flagged","current","correct","wrong");
+    if(state.reviewing && a!=null){ b.classList.add(q.answer&&a===q.answer?"correct":"wrong"); }
+    else if(a!=null){ b.classList.add("answered"); }
+    if(state.flags[q.id]) b.classList.add("flagged");
+    if(i===state.current) b.classList.add("current");
+  });
+}
+function renderQuestion(){
+  const q=state.questions[state.current], total=state.questions.length;
+  $("#qDomain").textContent=q.domain;
+  $("#qNum").textContent=`Question ${state.current+1} of ${total}`;
+  $("#qText").textContent=q.text;
+  $("#progressBar").style.width=((state.current+1)/total*100)+"%";
+  const chosen=state.answers[q.id];
+  $("#qOptions").innerHTML=["A","B","C","D"].map(k=>`<div class="opt ${chosen===k?'sel':''}" data-k="${k}"><div class="key">${k}</div><div class="txt">${q.options[k]}</div></div>`).join("");
+  $$("#qOptions .opt").forEach(o=>o.onclick=()=>selectOption(q,o.dataset.k));
+  const ex=$("#qExplain"); ex.className="explain"; ex.innerHTML="";
+  if(state.reviewing || (state.mode==="practice" && chosen!=null)) revealAnswer(q);
+  $("#flagBtn").textContent=state.flags[q.id]?"⚑ Unflag":"⚑ Flag this question";
+  $("#prevBtn").disabled=state.current===0;
+  $("#nextBtn").style.display=state.current===total-1?"none":"inline-flex";
+  $("#submitBtn").style.display=state.current===total-1?"inline-flex":"none";
+  updateNav();
+}
+function selectOption(q,k){
+  if(state.reviewing) return;
+  if(state.mode==="practice" && state.answers[q.id]!=null) return;
+  state.answers[q.id]=k;
+  $$("#qOptions .opt").forEach(o=>o.classList.toggle("sel",o.dataset.k===k));
+  if(state.mode==="practice") revealAnswer(q);
+  updateNav();
+}
+function revealAnswer(q){
+  const chosen=state.answers[q.id];
+  $$("#qOptions .opt").forEach(o=>{
+    const k=o.dataset.k;
+    if(q.answer && k===q.answer) o.classList.add("correct");
+    if(k===chosen && k!==q.answer) o.classList.add("wrong");
+  });
+  const ex=$("#qExplain");
+  if(!q.answer){ ex.className="explain show missing"; ex.innerHTML="⚠️ <b>[MISSING ANSWER]</b> — this question has no correct answer set. Please add it to the data."; }
+  else if(!q.explanation){ ex.className="explain show missing"; ex.innerHTML=`Correct answer: <b>${q.answer}</b>. ⚠️ <b>[MISSING EXPLANATION]</b> — please add an explanation.`; }
+  else { ex.className="explain show"; ex.innerHTML=`<b>Correct answer: ${q.answer}.</b> ${q.explanation}`; }
+}
+$("#prevBtn").onclick=()=>{ if(state.current>0){state.current--;renderQuestion();} };
+$("#nextBtn").onclick=()=>{ if(state.current<state.questions.length-1){state.current++;renderQuestion();} };
+$("#flagBtn").onclick=()=>{ const q=state.questions[state.current]; state.flags[q.id]=!state.flags[q.id]; renderQuestion(); };
+$("#submitBtn").onclick=()=>{
+  if(state.reviewing){ rebuildResult(); show("#screen-result"); return; }
+  const un=state.questions.filter(q=>state.answers[q.id]==null).length;
+  if(un>0 && !confirm(`${un} question(s) unanswered. Submit anyway?`)) return;
+  finishQuiz();
+};
+
+/* ================================================================
+   6) RESULT
+   ================================================================ */
+let lastSummary=null;
+function computeResult(){
+  let correct=0,wrong=0,blank=0; const byDomain={};
+  state.questions.forEach(q=>{
+    const a=state.answers[q.id];
+    if(!byDomain[q.domain]) byDomain[q.domain]={correct:0,total:0};
+    byDomain[q.domain].total++;
+    if(a==null) blank++;
+    else if(q.answer && a===q.answer){ correct++; byDomain[q.domain].correct++; }
+    else wrong++;
+  });
+  const total=state.questions.length, pct=Math.round(correct/total*100), passed=pct>=65;
+  return {correct,wrong,blank,total,pct,passed,byDomain,time:state.elapsed};
+}
+function paintResult(r){
+  const circ=377, off=circ-(circ*r.pct/100), ring=$("#ringFill");
+  ring.style.stroke=r.passed?"#6fe0a0":"var(--pmi-aqua)";
+  ring.style.transition="none"; ring.style.strokeDashoffset=circ;
+  setTimeout(()=>{ring.style.transition="stroke-dashoffset 1s ease";ring.style.strokeDashoffset=off;},60);
+  $("#resPct").textContent=r.pct+"%";
+  $("#resVerdict").innerHTML=r.passed?`<span class="pass">Passing range</span>`:`<span class="fail">Needs more practice</span>`;
+  $("#resSubtext").textContent=r.passed?"You scored at or above the 65% benchmark. Keep reinforcing your weaker domains.":"Below the 65% benchmark. Focus on the lowest-scoring domains shown below.";
+  $("#sumName").textContent=state.name;
+  $("#sumCorrect").textContent=r.correct;
+  $("#sumWrong").textContent=r.wrong;
+  $("#sumBlank").textContent=r.blank;
+  $("#sumTime").textContent=fmtTime(r.time);
+  const ranked=Object.entries(r.byDomain).sort((a,b)=>(a[1].correct/a[1].total)-(b[1].correct/b[1].total));
+  $("#domainAnalysis").innerHTML=ranked.map(([d,v])=>{
+    const p=Math.round(v.correct/v.total*100);
+    const color=p>=65?"var(--ok)":p>=40?"var(--warn)":"var(--bad)";
+    return `<div class="dom-row"><div class="top"><span class="name">${d}</span><span class="frac">${v.correct}/${v.total} · ${p}%</span></div><div class="dom-bar"><i style="width:${p}%;background:${color}"></i></div></div>`;
+  }).join("");
+  const weakest=ranked[0];
+  if(weakest){
+    const wp=Math.round(weakest[1].correct/weakest[1].total*100);
+    $("#weakNote").innerHTML = wp<65
+      ? `<div class="weak-note">Weakest domain: <b>${weakest[0]}</b> (${wp}%). Prioritize this area.</div>`
+      : `<div class="weak-note good">Great — every domain is at 65% or above.</div>`;
+  }
+}
+function finishQuiz(){
+  clearInterval(state.timerId);
+  lastSummary=computeResult();
+  paintResult(lastSummary);
+  saveResult({name:state.name,pct:lastSummary.pct,correct:lastSummary.correct,total:lastSummary.total,time:lastSummary.time,mode:state.mode,date:Date.now(),passed:lastSummary.passed});
+  $("#topMeta").textContent=state.name+" · Completed";
+  show("#screen-result");
+}
+function rebuildResult(){ if(lastSummary) paintResult(lastSummary); $("#topMeta").textContent=state.name+" · Completed"; }
+function fmtTime(s){ return Math.floor(s/60)+"m "+String(s%60).padStart(2,"0")+"s"; }
+
+$("#reviewBtn").onclick=()=>{
+  state.reviewing=true; state.current=0;
+  clearInterval(state.timerId);
+  $("#timer").textContent="Review";
+  $("#submitBtn").textContent="Back to results";
+  $("#flagBtn").style.display="none";
+  renderQuestion(); show("#screen-quiz");
+};
+$("#retryBtn").onclick=()=>startQuiz();
+$("#homeBtn").onclick=()=>{ renderStart(); show("#screen-start"); };
+
+/* ================================================================
+   7) localStorage — history
+   ================================================================ */
+const LS_KEY="pfmp_history_v2";
+function saveResult(r){
+  let h=[]; try{h=JSON.parse(localStorage.getItem(LS_KEY))||[];}catch(e){}
+  h.unshift(r); h=h.slice(0,20);
+  try{localStorage.setItem(LS_KEY,JSON.stringify(h));}catch(e){}
+}
+function renderHistory(){
+  let h=[]; try{h=JSON.parse(localStorage.getItem(LS_KEY))||[];}catch(e){}
+  if(!h.length){ $("#historyCard").style.display="none"; return; }
+  $("#historyCard").style.display="block";
+  $("#historyList").innerHTML=h.map(r=>{
+    const d=new Date(r.date);
+    const ds=d.toLocaleDateString("en-GB")+" "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+    return `<div class="hist-item"><div><b>${r.name}</b> · ${r.correct}/${r.total}<div class="meta">${ds} · ${r.mode==="exam"?"Mock Exam":"Practice"} · ${fmtTime(r.time)}</div></div><div><span class="badge ${r.passed?'p':'f'}">${r.pct}%</span></div></div>`;
+  }).join("");
+}
+
+renderStart();
+</script>
+</body>
+</html>
